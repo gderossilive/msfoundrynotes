@@ -161,7 +161,7 @@ with Entra-only ingestion and no request/response body logging, and emits
 The [usage report](../app/usage_report-explained.md) compares that metric with
 model counters and demo response headers. This support is included for the
 00c Usage Attribution companion and the 00a Public Gateway bypass
-demonstration. The Usage Attribution article is **Not yet published** on LinkedIn.
+demonstration. The Usage Attribution article is [published on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00c-usage-attribution-budget-de-rossi-n3gnf/).
 
 From this lane directory:
 
