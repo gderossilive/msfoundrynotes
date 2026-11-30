@@ -117,8 +117,8 @@ if [[ "$scenario_id" == 06 ]]; then
     printf 'Managed Compute requires a versioned model URI and a template version or label URI from azure-huggingface.\n' >&2
     exit 2
   fi
-  if [[ ! "$AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE" =~ ^(A100_80GB|H100_80GB|MI_300_192GB)$ ]]; then
-    printf 'AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE must be A100_80GB, H100_80GB or MI_300_192GB.\n' >&2
+  if [[ ! "$AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE" =~ ^(A100_80GB|H100_80GB|H200_141GB|MI300_192GB)$ ]]; then
+    printf 'AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE must be A100_80GB, H100_80GB, H200_141GB or MI300_192GB.\n' >&2
     exit 2
   fi
   deployment_name="${AZURE_MANAGED_COMPUTE_DEPLOYMENT_NAME:-open-model}"

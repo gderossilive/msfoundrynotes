@@ -2,7 +2,8 @@
 
 This lane creates a Microsoft Foundry account, a project, and one model deployment. It is the
 smallest independent foundation in Microsoft Foundry Notes. To read its template step by step, see the
-Optional companions add [model monitoring](../app/monitor_model-explained.md)
+Optional companions add [model monitoring](../app/monitor_model-explained.md),
+[Managed Compute](../app/managed_compute_model-explained.md)
 and a [public gateway](../app/public_gateway-explained.md), without creating another lane. To read its template step by step, see the
 [Bicep learning guide](infra/main.md). The episodes that use this lane are listed in the
 [repository README](../../../README.md#published-episodes).
@@ -118,6 +119,86 @@ metrics returned no rows/series despite configuration. This is no-data, not
 zero defects. The guide records historical evidence and unverified portal
 surfaces. Setting monitoring back to false does not delete prior resources or
 stop charges; cleanup is separate and target-specific.
+
+## Optional Managed Compute (open-weight model on dedicated GPUs)
+
+The [Italian Managed Compute walkthrough](../app/managed_compute_model-explained.md) explains
+an opt-in profile that adds one open-weight model on dedicated GPU capacity next to the
+existing `gpt-4.1-mini` deployment. It creates no VNet, new lane or agent. The shared
+[module](../../../modules/managed-compute/model-deployment/main.bicep) creates a
+`Microsoft.CognitiveServices/accounts/managedComputeDeployments` resource
+(`GlobalManagedCompute`). Managed Compute is generally available since Microsoft Ignite 2026
+(breakout BRK246, 18 November 2026); the lab behind this companion ran earlier, during the preview.
+
+**Cost warning:** the GPU is billed hourly per accelerator for as long as the deployment
+exists, including when idle. Quota is separate from Azure VM quota and is granted per
+accelerator family and region; check it in the Foundry portal
+(**Manage > Quota > Managed compute**) before provisioning. Built-in Content Safety is
+not in the inference path. This profile uses the `GlobalManagedCompute` scope, where
+inference data may be processed in any Azure region, so it gives no EU-only guarantee; a
+`DataZoneManagedCompute` scope (US or EU) now exists and is not covered here. Use synthetic
+prompts only.
+
+Enable it per azd environment before an authorized provisioning operation. The defaults
+select Qwen3-32B v4 on one A100 80 GB (40K context):
+
+```bash
+environment=<your-00a-azd-environment>
+azd env set AZURE_ENABLE_MANAGED_COMPUTE true --environment "$environment"
+azd provision --environment "$environment"
+```
+
+The hardware choice is a **deployment template** plus its matching accelerator family. To
+select H100 instead, change both values before provisioning (a template and its accelerator
+must match; model and accelerator are immutable, so use a new deployment name when replacing
+a deployment):
+
+```bash
+azd env set AZURE_MANAGED_COMPUTE_DEPLOYMENT_NAME qwen3-32b-h100 --environment "$environment"
+azd env set AZURE_MANAGED_COMPUTE_DEPLOYMENT_TEMPLATE_ID \
+  azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen3-32b--40k-nvidia-h100/labels/latest \
+  --environment "$environment"
+azd env set AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE H100_80GB --environment "$environment"
+```
+
+| Setting | Meaning |
+| --- | --- |
+| `AZURE_ENABLE_MANAGED_COMPUTE` | `false` by default; the minimal foundation is unchanged |
+| `AZURE_MANAGED_COMPUTE_DEPLOYMENT_NAME` | Name passed as `model` in requests (default `qwen3-32b`) |
+| `AZURE_MANAGED_COMPUTE_MODEL_ID` | Versioned `azure-huggingface` model URI |
+| `AZURE_MANAGED_COMPUTE_DEPLOYMENT_TEMPLATE_ID` | Template URI; fixes runtime, context length and GPUs per instance |
+| `AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE` | `A100_80GB`, `H100_80GB`, `H200_141GB` or `MI300_192GB` |
+| `AZURE_MANAGED_COMPUTE_INSTANCE_COUNT` | Model instances, not TPM and not GPU count |
+
+`latest` is a moving label: pin a template version for repeatable runs. The H100 template
+name follows the current Microsoft Learn example; confirm it in the model catalog before
+use. Provisioning also grants the deployer **Foundry User** at account scope, which Managed
+Compute inference requires. Additional outputs are `AZURE_MANAGED_COMPUTE_ENABLED`,
+`..._DEPLOYMENT_NAME`, `..._DEPLOYMENT_ID` and `..._ENDPOINT`.
+
+Call it with the same endpoint and client code as the Azure OpenAI deployment:
+
+```bash
+cd ../app
+python managed_compute_model.py --environment "$environment" --compare
+TEST_AZD_ENV="$environment" ../00a-foundry-core-public/test/test-managed-compute.sh --e2e
+```
+
+Disabling the parameter later does **not** delete the GPU deployment or stop its charges.
+Delete the deployment explicitly (it blocks resource-group deletion), then remove the lane.
+The module uses management API version `2026-05-15-preview`:
+
+```bash
+az rest --method delete \
+  --url "https://management.azure.com$(azd env get-value AZURE_MANAGED_COMPUTE_DEPLOYMENT_ID --environment "$environment")?api-version=2026-05-15-preview"
+azd down --environment "$environment" --force --purge
+```
+
+Static checks, Bicep compilation and unit tests are verified offline. One live run on
+2026-11-01 in Italy North provisioned the profile in 19 minutes 11 seconds, passed
+`test-managed-compute.sh --e2e` with the A100 defaults and was cleaned up; the H100
+template, the H200 and MI300X families and the Data Zone scope were not run. Each new
+deployment still needs its own quota and verification.
 
 ## Optional public gateway (API Management Basic v2)
 

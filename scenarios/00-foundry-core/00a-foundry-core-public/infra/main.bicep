@@ -24,6 +24,35 @@ param modelCapacity int = 30
 @description('Opt in to model diagnostics and client tracing. The default keeps the minimal 00a deployment unchanged.')
 param enableMonitoring bool = false
 
+@description('Opt in to an open-weight model on dedicated GPU capacity (Managed Compute). Billed hourly while it exists. The default keeps the minimal 00a deployment unchanged.')
+param enableManagedCompute bool = false
+
+@minLength(1)
+@maxLength(64)
+@description('Managed Compute deployment name passed as the model in inference requests.')
+param managedComputeDeploymentName string = 'qwen3-32b'
+
+@minLength(1)
+@description('Versioned model URI from the azure-huggingface registry.')
+param managedComputeModelId string = 'azureml://registries/azure-huggingface/models/qwen--qwen3-32b/versions/4'
+
+@minLength(1)
+@description('Deployment template URI compatible with the model. The template fixes runtime, context length and GPUs per instance.')
+param managedComputeDeploymentTemplateId string = 'azureml://registries/azure-huggingface/deploymenttemplates/qwen--qwen3-32b--40k-nvidia-a100/labels/latest'
+
+@allowed([
+  'A100_80GB'
+  'H100_80GB'
+  'H200_141GB'
+  'MI300_192GB'
+])
+@description('Accelerator family required by the selected template.')
+param managedComputeAcceleratorType string = 'A100_80GB'
+
+@minValue(1)
+@description('Model instances, not TPM or GPU count. Each instance is billed hourly per accelerator.')
+param managedComputeInstanceCount int = 1
+
 @minLength(36)
 @maxLength(36)
 @description('Object ID of the signed-in Azure CLI user who deploys this lane and invokes its model. Bootstrap must provide a real Entra object ID.')
@@ -117,6 +146,23 @@ module monitoring './monitoring.bicep' = if (enableMonitoring) {
   ]
 }
 
+// Azure AI Services serializes operations on one account, so run after the model and optional monitoring.
+module managedCompute './managed-compute.bicep' = if (enableManagedCompute) {
+  params: {
+    accountName: accountName
+    deploymentName: managedComputeDeploymentName
+    modelId: managedComputeModelId
+    deploymentTemplateId: managedComputeDeploymentTemplateId
+    acceleratorType: managedComputeAcceleratorType
+    instanceCount: managedComputeInstanceCount
+    deployerPrincipalId: deployerPrincipalId
+  }
+  dependsOn: [
+    foundryProject
+    monitoring
+  ]
+}
+
 module gateway '../../../../modules/apim/foundry-public-gateway/main.bicep' = if (enableGateway) {
   params: {
     location: location
@@ -140,6 +186,14 @@ output AZURE_AI_MODEL_DEPLOYMENT_NAME string = foundryProject.outputs.modelDeplo
 output AZURE_MONITORING_ENABLED bool = enableMonitoring
 output AZURE_MONITORING_WORKSPACE_ID string = enableMonitoring ? monitoring!.outputs.workspaceId : ''
 output AZURE_MONITORING_APPLICATION_INSIGHTS_ID string = enableMonitoring ? monitoring!.outputs.appInsightsId : ''
+output AZURE_MANAGED_COMPUTE_ENABLED bool = enableManagedCompute
+output AZURE_MANAGED_COMPUTE_DEPLOYMENT_NAME string = enableManagedCompute ? managedCompute!.outputs.deploymentName : ''
+output AZURE_MANAGED_COMPUTE_DEPLOYMENT_ID string = enableManagedCompute ? managedCompute!.outputs.deploymentId : ''
+output AZURE_MANAGED_COMPUTE_ENDPOINT string = enableManagedCompute ? managedCompute!.outputs.endpoint : ''
+output AZURE_MANAGED_COMPUTE_MODEL_ID string = enableManagedCompute ? managedComputeModelId : ''
+output AZURE_MANAGED_COMPUTE_DEPLOYMENT_TEMPLATE_ID string = enableManagedCompute ? managedComputeDeploymentTemplateId : ''
+output AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE string = enableManagedCompute ? managedComputeAcceleratorType : ''
+output AZURE_MANAGED_COMPUTE_INSTANCE_COUNT int = enableManagedCompute ? managedComputeInstanceCount : 0
 output AZURE_GATEWAY_ENABLED bool = enableGateway
 output AZURE_APIM_ID string = enableGateway ? gateway!.outputs.apimId : ''
 output AZURE_APIM_NAME string = enableGateway ? gateway!.outputs.apimName : ''

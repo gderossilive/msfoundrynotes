@@ -9,6 +9,7 @@ repo_root=$(cd "$scenario_root/../../.." && pwd)
     test_chat_completions.py \
     test_benchmark_documents.py \
     test_monitor_model.py \
+    test_managed_compute_model.py \
     test_prepare_finetuning_data.py \
     test_fine_tune_documents.py \
     test_token_limit_demo.py \
@@ -42,6 +43,25 @@ jq -e '
   (.outputs.AZURE_MONITORING_APPLICATION_INSIGHTS_ID.value | contains("if("))
 ' <<<"$template" >/dev/null || {
   echo '00a monitoring must remain opt-in with Entra ingestion and selective diagnostics.' >&2
+  exit 1
+}
+
+jq -e '
+  (.parameters.enableManagedCompute.defaultValue == false) and
+  (.parameters.managedComputeInstanceCount.minValue == 1) and
+  (.parameters.managedComputeAcceleratorType.allowedValues | sort == ["A100_80GB", "H100_80GB", "H200_141GB", "MI300_192GB"]) and
+  ([.resources[] | select(.type == "Microsoft.Resources/deployments" and
+    .condition == "[parameters('\''enableManagedCompute'\'')]" and
+    (.dependsOn | index("foundryProject") != null) and
+    (.dependsOn | index("monitoring") != null))] | length == 1) and
+  ([.. | objects | select(.type? == "Microsoft.CognitiveServices/accounts/managedComputeDeployments" and
+    .sku.name == "GlobalManagedCompute" and .apiVersion == "2026-05-15-preview")] | length == 1) and
+  ([.. | objects | select(.type? == "Microsoft.Authorization/roleAssignments" and
+    .properties.principalType? == "User" and
+    (.properties.roleDefinitionId? | tostring | contains("53ca6127-db72-4b80-b1b0-d745d6d5456d")))] | length == 1) and
+  (.outputs.AZURE_MANAGED_COMPUTE_DEPLOYMENT_ID.value | contains("if("))
+' <<<"$template" >/dev/null || {
+  echo '00a Managed Compute must remain opt-in, serialized after account operations, billed as one GlobalManagedCompute deployment.' >&2
   exit 1
 }
 
@@ -98,3 +118,19 @@ policy_c=$(grep -v "Name of the existing API Management" "$repo_root/scenarios/0
 }
 az bicep build --file "$scenario_root/infra/apim-policy.bicep" --stdout >/dev/null
 echo '[PASS] 00a optional gateway contract'
+
+# azd stores the outputs of disabled optional profiles as empty strings, under names that main.bicepparam also reads.
+# The parameters file must still compile (azd down and a second provision depend on it) and fall back to its defaults.
+params_json=$(AZURE_MANAGED_COMPUTE_DEPLOYMENT_NAME='' AZURE_MANAGED_COMPUTE_MODEL_ID='' \
+  AZURE_MANAGED_COMPUTE_DEPLOYMENT_TEMPLATE_ID='' AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE='' \
+  AZURE_MANAGED_COMPUTE_INSTANCE_COUNT=0 \
+  az bicep build-params --file "$scenario_root/infra/main.bicepparam" --stdout | jq -r '.parametersJson')
+jq -e '
+  (.parameters.managedComputeDeploymentName.value == "qwen3-32b") and
+  (.parameters.managedComputeAcceleratorType.value == "A100_80GB") and
+  (.parameters.managedComputeInstanceCount.value == 1)
+' <<<"$params_json" >/dev/null || {
+  echo '00a parameters must fall back to defaults when azd stores empty Managed Compute outputs.' >&2
+  exit 1
+}
+echo '[PASS] 00a parameters survive empty azd outputs of disabled profiles'

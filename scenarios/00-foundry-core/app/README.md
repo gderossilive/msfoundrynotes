@@ -11,6 +11,7 @@ script has a step-by-step walkthrough in Italian:
 scripts [`prepare_finetuning_data.py` and `fine_tune_documents.py`](fine_tune_documents-explained.md).
 The new technical companions also have Italian guides:
 [Model Monitoring](monitor_model-explained.md),
+[Managed Compute](managed_compute_model-explained.md),
 [Public Gateway](public_gateway-explained.md),
 [Token Governance](token_limit_demo-explained.md), and
 [Usage Attribution](usage_report-explained.md).
@@ -82,6 +83,7 @@ python -m unittest -v \
   test_prepare_finetuning_data.py \
   test_fine_tune_documents.py \
   test_monitor_model.py \
+  test_managed_compute_model.py \
   test_token_limit_demo.py \
   test_usage_report.py
 ```
@@ -108,6 +110,24 @@ stores operational metadata, not message content or credentials. Missing
 signals stay missing. Evaluations persist in Foundry and have separate costs.
 Tracing SDK contract tests need the optional requirements; otherwise those
 specific tests are skipped.
+
+## Managed Compute model (00a)
+
+The [Italian script walkthrough](managed_compute_model-explained.md) covers the optional
+open-weight deployment of lane `00a` (see its
+[README](../00a-foundry-core-public/README.md#optional-managed-compute-open-weight-model-on-dedicated-gpus)
+for enabling it, hardware selection and cost). `managed_compute_model.py` uses the same OpenAI
+client and endpoint as `chat_completions.py`; only the deployment name changes. It strips any
+`<think>` block, reports latency and token usage per call, and never stores the prompt:
+
+```bash
+python managed_compute_model.py --environment <00a-azd-environment-name>
+python managed_compute_model.py --environment <00a-azd-environment-name> --compare --json
+```
+
+`--compare` sends the same synthetic prompt to the Azure OpenAI deployment too. It is a
+smoke comparison of one call, not a benchmark. Calls are billed through the GPU hourly
+rate while the deployment exists.
 
 ## Public gateway (00a)
 
