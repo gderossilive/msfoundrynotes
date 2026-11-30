@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1250" viewBox="0 0 1440 1250" role="img" aria-labelledby="title description">
   <title id="title">Level 00 Foundry Core: episodes mapped on lanes a, b and c - draft</title>
-  <desc id="description">Level 00 has eleven episodes. Ten are published on LinkedIn. Managed Compute remains a draft. Lane 00b has no episode yet. The first episode of a lane deploys the lane; the others add a client, an opt-in profile or a gateway policy on top of it. The 00a Public Gateway reuses the shared APIM policy module of 00c.</desc>
+  <desc id="description">Level 00 has eleven episodes. Ten are published on LinkedIn. Managed Compute has a pinned GitHub release, with LinkedIn not yet published. Lane 00b has no episode yet. The first episode of a lane deploys the lane; the others add a client, an opt-in profile or a gateway policy on top of it. The 00a Public Gateway reuses the shared APIM policy module of 00c.</desc>
   <defs>
     <style>
       text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
@@ -100,12 +100,12 @@
     <text x="144" y="88" class="status">Published on LinkedIn</text>
   </g>
   <g transform="translate(40 830)">
-    <rect width="440" height="100" rx="10" fill="#fff8e6" stroke="#d7b76c" stroke-dasharray="6 4"/>
+    <rect width="440" height="100" rx="10" fill="#e0f2fe" stroke="#7abbd7"/>
     <circle cx="30" cy="34" r="15" fill="#167ba8"/><text x="30" y="40" class="num">6</text>
     <text x="60" y="40" class="label">Managed Compute</text>
     <text x="60" y="62" class="sub">Open-weight model on dedicated GPU</text>
     <rect x="60" y="72" width="72" height="22" rx="11" fill="#854d0e"/><text x="96" y="87" class="pill">PROFILE</text>
-    <text x="144" y="88" class="status">Draft</text>
+    <text x="144" y="88" class="status">Release pinned, LinkedIn pending</text>
   </g>
   <g transform="translate(40 942)">
     <rect width="440" height="100" rx="10" fill="#e2f5eb" stroke="#90cbb0"/>
