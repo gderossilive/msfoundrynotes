@@ -31,12 +31,14 @@ may need only the code that runs against a lane you already deployed.
 Each article is published only on LinkedIn. This repository holds the
 reproducible technical material for it; the **Lane** column tells you which
 scenario to deploy first, and the other columns link to the guide and the exact
-version the article was written against. A technical companion can be released
-before its article: `Not yet published` explicitly means no LinkedIn publication.
-The unnumbered Special has no lane and no technical companion: its row only indexes the article.
+version the article was written against. All eleven technical episodes listed
+below are published on LinkedIn, along with the introduction and the unnumbered
+Special. These two editorial articles have no lane and no technical companion:
+their rows only index the articles.
 
 | Episode | Lane | LinkedIn article | Technical material on `main` | Pinned version |
 | --- | --- | --- | --- | --- |
+| Introduction — From AI Ambition to Architecture Decisions | None (editorial introduction) | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-from-ai-ambition-architecture-de-rossi-kcffe/) | None: no code, lab or release | None |
 | 00a Foundry Core — Three Resources, One Model, No Agent Yet | 00a | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-three-resources-one-model-agent-de-rossi-srsde/) | [Lane README](scenarios/00-foundry-core/00a-foundry-core-public/README.md) and [Bicep guide](scenarios/00-foundry-core/00a-foundry-core-public/infra/main.md) | [`episode-00a-foundry-core-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00a-foundry-core-v1.0.0) |
 | 00a Chat Completions — One Prompt, One Role, One Response | 00a | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00a-chat-completions-one-prompt-de-rossi-kifbe/) | [Chat Completions client](scenarios/00-foundry-core/app/README.md#run) and [script walkthrough](scenarios/00-foundry-core/app/chat_completions-explained.md) | [`episode-00a-chat-completions-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00a-chat-completions-v1.0.0) |
 | 00c Foundry Core — Private by Design, Reachable by Gateway | 00c | [Read on LinkedIn](https://www.linkedin.com/pulse/private-design-reachable-gateway-gianluca-de-rossi-owy8e/) | [Lane README](scenarios/00-foundry-core/00c-foundry-core-byo-vnet/README.md) and [private Foundry module guide](modules/core/private-foundry-scenario/main.md) | [`episode-00c-foundry-core-byo-vnet-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00c-foundry-core-byo-vnet-v1.0.0) |
@@ -47,8 +49,8 @@ The unnumbered Special has no lane and no technical companion: its row only inde
 | 00a Public Gateway — An Extra Door, Not the Only One | 00a | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00a-public-gateway-extra-door-de-rossi-apaff/) | [Optional Basic v2 gateway](scenarios/00-foundry-core/00a-foundry-core-public/README.md#optional-public-gateway-api-management-basic-v2) and [Italian walkthrough](scenarios/00-foundry-core/app/public_gateway-explained.md) | [`episode-00a-public-gateway-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00a-public-gateway-v1.0.0) |
 | 00c Token Governance — The 429 Is Not the Bug | 00c | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00c-token-governance-429-bug-de-rossi-vo9cf/) | [Per-caller budget](scenarios/00-foundry-core/00c-foundry-core-byo-vnet/README.md#per-caller-token-limit-opt-in) and [Italian script walkthrough](scenarios/00-foundry-core/app/token_limit_demo-explained.md) | [`episode-00c-token-governance-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00c-token-governance-v1.0.0) |
 | 00c Usage Attribution — A Budget Says How Much, a Ledger Says Who | 00c | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00c-usage-attribution-budget-de-rossi-n3gnf/) | [Per-caller usage metrics](scenarios/00-foundry-core/00c-foundry-core-byo-vnet/README.md#per-caller-usage-metrics-opt-in), [report commands](scenarios/00-foundry-core/app/README.md#per-caller-usage-attribution-00c) and [Italian script walkthrough](scenarios/00-foundry-core/app/usage_report-explained.md) | [`episode-00c-usage-attribution-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00c-usage-attribution-v1.0.0) |
-| 00a Managed Compute — Open Weights, Dedicated GPUs, No Cluster | 00a | Not yet published | [Optional Managed Compute profile](scenarios/00-foundry-core/00a-foundry-core-public/README.md#optional-managed-compute-open-weight-model-on-dedicated-gpus), [application commands](scenarios/00-foundry-core/app/README.md#managed-compute-model-00a) and [Italian script walkthrough](scenarios/00-foundry-core/app/managed_compute_model-explained.md) | [`episode-00a-managed-compute-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00a-managed-compute-v1.0.0) |
-| Special — Eleven Episodes, One Hill-Climbing Machine | None (editorial special) | Not yet published | None: no code, lab or release | None |
+| 00a Managed Compute — Open Weights, Dedicated GPUs, No Cluster | 00a | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-00a-managed-compute-open-weights-de-rossi-ckf8f/) | [Optional Managed Compute profile](scenarios/00-foundry-core/00a-foundry-core-public/README.md#optional-managed-compute-open-weight-model-on-dedicated-gpus), [application commands](scenarios/00-foundry-core/app/README.md#managed-compute-model-00a) and [Italian script walkthrough](scenarios/00-foundry-core/app/managed_compute_model-explained.md) | [`episode-00a-managed-compute-v1.0.0`](https://github.com/gderossilive/msfoundrynotes/releases/tag/episode-00a-managed-compute-v1.0.0) |
+| Special — Eleven Episodes, One Hill-Climbing Machine | None (editorial special) | [Read on LinkedIn](https://www.linkedin.com/pulse/microsoft-foundry-notes-special-eleven-episodes-one-machine-de-rossi-dr8jf/) | None: no code, lab or release | None |
 
 `main` always contains the current source. A pinned version is the exact source
 the article was written against; use it to reproduce the article's results.
@@ -66,14 +68,12 @@ trained by provisioning or by the local tests.
 
 ## Episode plan
 
-The diagram shows the level 00 episodes by lane, in editorial order: what is
-already published on LinkedIn, what has a pinned release waiting for its
-article, and what is still a draft. It is a plan, not a schedule: publication
-dates are not committed and the order can change. A draft episode has no
-episode-specific pinned version in this repository yet. Supporting shared code
-can arrive with another episode; that does not publish its article or release.
+The diagram shows the eleven level 00 technical episodes by lane, in editorial
+order. All are published on LinkedIn as of 2026-12-12. The introduction and the
+unnumbered Special are editorial articles and are not counted in the diagram.
+Lane 00b has no episode in this repository yet.
 
-![Level 00 episode plan as of 2026-11-30. Lane 00a: Foundry Core, Chat Completions, Model Benchmark, Model Fine-Tuning, Model Monitoring and Public Gateway are published on LinkedIn; Managed Compute has a pinned GitHub release with LinkedIn pending. Lane 00c: Foundry Core BYO VNet, Chat Completions, Token Governance and Usage Attribution are published on LinkedIn. Lane 00b has no episode yet.](docs/images/level-00-episodes-map.png)
+![Level 00 episode plan as of 2026-12-12. All eleven technical episodes are published on LinkedIn: seven on lane 00a, including Managed Compute, and four on lane 00c. Lane 00b has no episode yet. The introduction and unnumbered Special are published editorial articles outside the diagram.](docs/images/level-00-episodes-map.png)
 
 The diagram is also available as an editable
 [SVG](docs/images/level-00-episodes-map.svg).

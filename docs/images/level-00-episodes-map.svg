@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1250" viewBox="0 0 1440 1250" role="img" aria-labelledby="title description">
-  <title id="title">Level 00 Foundry Core: episodes mapped on lanes a, b and c - draft</title>
-  <desc id="description">Level 00 has eleven episodes. Ten are published on LinkedIn. Managed Compute has a pinned GitHub release, with LinkedIn not yet published. Lane 00b has no episode yet. The first episode of a lane deploys the lane; the others add a client, an opt-in profile or a gateway policy on top of it. The 00a Public Gateway reuses the shared APIM policy module of 00c.</desc>
+  <title id="title">Level 00 Foundry Core: episodes mapped on lanes a, b and c</title>
+  <desc id="description">All eleven level 00 technical episodes are published on LinkedIn as of 2026-12-12, including Managed Compute. The published introduction and unnumbered Special are editorial articles outside this diagram. Lane 00b has no episode yet. The first episode of a lane deploys the lane; the others add a client, an opt-in profile or a gateway policy on top of it. The 00a Public Gateway reuses the shared APIM policy module of 00c.</desc>
   <defs>
     <style>
       text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b4d; }
@@ -100,12 +100,12 @@
     <text x="144" y="88" class="status">Published on LinkedIn</text>
   </g>
   <g transform="translate(40 830)">
-    <rect width="440" height="100" rx="10" fill="#e0f2fe" stroke="#7abbd7"/>
+    <rect width="440" height="100" rx="10" fill="#e2f5eb" stroke="#90cbb0"/>
     <circle cx="30" cy="34" r="15" fill="#167ba8"/><text x="30" y="40" class="num">6</text>
     <text x="60" y="40" class="label">Managed Compute</text>
     <text x="60" y="62" class="sub">Open-weight model on dedicated GPU</text>
     <rect x="60" y="72" width="72" height="22" rx="11" fill="#854d0e"/><text x="96" y="87" class="pill">PROFILE</text>
-    <text x="144" y="88" class="status">Release pinned, LinkedIn pending</text>
+    <text x="144" y="88" class="status">Published on LinkedIn</text>
   </g>
   <g transform="translate(40 942)">
     <rect width="440" height="100" rx="10" fill="#e2f5eb" stroke="#90cbb0"/>
@@ -160,10 +160,7 @@
   <rect x="40" y="1072" width="1360" height="84" rx="10" fill="#fff" stroke="#d3dce8"/>
   <rect x="58" y="1090" width="26" height="18" rx="4" fill="#e2f5eb" stroke="#90cbb0"/>
   <text x="94" y="1104" class="small muted">Published on LinkedIn</text>
-  <rect x="330" y="1090" width="26" height="18" rx="4" fill="#e0f2fe" stroke="#7abbd7"/>
-  <text x="366" y="1104" class="small muted">Release pinned, LinkedIn pending</text>
-  <rect x="680" y="1090" width="26" height="18" rx="4" fill="#fff8e6" stroke="#d7b76c" stroke-dasharray="4 3"/>
-  <text x="716" y="1104" class="small muted">Draft, not yet published</text>
+  <text x="330" y="1104" class="small muted">All 11 technical episodes published; introduction and Special excluded.</text>
   <rect x="58" y="1124" width="56" height="22" rx="11" fill="#087f72"/><text x="86" y="1139" class="pill">INFRA</text>
   <text x="124" y="1140" class="small muted">Deploys the lane</text>
   <rect x="330" y="1124" width="72" height="22" rx="11" fill="#854d0e"/><text x="366" y="1139" class="pill">PROFILE</text>
@@ -176,5 +173,5 @@
   <rect x="40" y="1172" width="1360" height="52" rx="10" fill="#e8eff6"/>
   <text x="59" y="1203" font-size="17" font-weight="700">Shared application: one Python client family serves 00a and 00c.</text>
   <text x="730" y="1203" class="small muted">scenarios/00-foundry-core/app/</text>
-  <text x="40" y="1242" font-size="14" class="muted">Numbers show the editorial order within a lane. Plan as of 2026-11-30; publication dates are not committed.</text>
+  <text x="40" y="1242" font-size="14" class="muted">Numbers show the editorial order within a lane. Publication status verified on 2026-12-12.</text>
 </svg>
