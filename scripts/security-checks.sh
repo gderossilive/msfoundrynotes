@@ -14,7 +14,7 @@ validate_apim_tokens_per_minute() {
 check_private_security_static() {
   require_command jq
   local ssh_script="$scenario_root/test/test-scenario.sh"
-  [[ "$SCENARIO_LANE_ID" != 01c ]] || ssh_script="$repo_root/scripts/test-scenario.sh"
+  [[ "$SCENARIO_LANE_ID" != 01c-basic-setup ]] || ssh_script="$repo_root/scripts/test-scenario.sh"
   grep -q 'StrictHostKeyChecking=yes' "$ssh_script" || fail "SSH must require a trusted host key"
   grep -q 'HostKeyAlias=\$vm_id' "$ssh_script" || fail "SSH trust must be bound to the target VM"
   if grep -q 'StrictHostKeyChecking=no\|UserKnownHostsFile=/dev/null' "$ssh_script"; then
@@ -32,7 +32,7 @@ check_private_security_static() {
   ' <<<"$template" >/dev/null || fail "Telemetry must restrict ingestion and queries to Private Link"
   pass "private-only telemetry contract"
 
-  if [[ "$SCENARIO_LANE_ID" == 01c ]]; then
+  if [[ "$SCENARIO_LANE_ID" == 01c-basic-setup ]]; then
     return
   fi
   template=$(az bicep build --file "$repo_root/modules/standard-agent/private-dependencies/main.bicep" --stdout)
@@ -43,7 +43,7 @@ check_private_security_static() {
   ' <<<"$template" >/dev/null || fail "Private Search must use Entra-only authentication"
   pass "private Search authentication contract"
 
-  if [[ "$SCENARIO_LANE_ID" == 04c || "$SCENARIO_LANE_ID" == 05c ]]; then
+  if [[ "$SCENARIO_LANE_ID" == 04c-standard-setup-apim || "$SCENARIO_LANE_ID" == 02c-standard-setup-tools ]]; then
     check_gateway_security_static
   fi
 }
@@ -71,13 +71,13 @@ check_private_security_live() {
     assert_value "AMPLS $access_mode" "PrivateOnly" \
       "$(az rest --method get --url "https://management.azure.com$scope_id?api-version=2021-07-01-preview" --query "properties.accessModeSettings.$access_mode" -o tsv)"
   done
-  if [[ "$SCENARIO_LANE_ID" != 01c ]]; then
+  if [[ "$SCENARIO_LANE_ID" != 01c-basic-setup ]]; then
     resource_id=$(get_env_value AZURE_SEARCH_SERVICE_ID)
     [[ -n "$resource_id" ]] || fail "Search resource output is missing"
     assert_value "Search local authentication disabled" "true" \
       "$(az rest --method get --url "https://management.azure.com$resource_id?api-version=2024-06-01-preview" --query properties.disableLocalAuth -o tsv)"
   fi
-  if [[ "$SCENARIO_LANE_ID" == 04c || "$SCENARIO_LANE_ID" == 05c ]]; then
+  if [[ "$SCENARIO_LANE_ID" == 04c-standard-setup-apim || "$SCENARIO_LANE_ID" == 02c-standard-setup-tools ]]; then
     check_gateway_security_live
   fi
 }

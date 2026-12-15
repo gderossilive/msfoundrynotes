@@ -13,7 +13,7 @@ source "$repo_root/scripts/scenario-metadata.sh"
 resolve_scenario_lane "$repo_root" "$1"
 scenario_dir="$SCENARIO_LANE_DIR"
 env_file="$repo_root/.env"
-scenario_id="$SCENARIO_LEVEL_ID"
+scenario_id="$SCENARIO_ID"
 lane_id="$SCENARIO_LANE_ID"
 network_profile="$SCENARIO_NETWORK_PROFILE"
 new_instance=false
@@ -23,7 +23,10 @@ requested_location=''
 shift
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --new-instance) new_instance=true; shift ;;
+    --new-instance)
+      new_instance=true
+      shift
+      ;;
     --environment|--location)
       if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
         printf 'Option "%s" requires a value.\n' "$1" >&2
@@ -36,7 +39,10 @@ while [[ $# -gt 0 ]]; do
       fi
       shift 2
       ;;
-    *) printf 'Unknown option "%s".\n' "$1" >&2; exit 2 ;;
+    *)
+      printf 'Unknown option "%s".\n' "$1" >&2
+      exit 2
+      ;;
   esac
 done
 
@@ -90,12 +96,12 @@ if [[ -n "${AZURE_APIM_PUBLISHER_EMAIL:-}" && ! "$AZURE_APIM_PUBLISHER_EMAIL" =~
   exit 2
 fi
 
-if [[ ! "$scenario_id" =~ ^[0-9]{2}$ ]]; then
-  printf 'Scenario "%s" must start with a two-digit identifier.\n' "${scenario_dir#"$repo_root/scenarios/"}" >&2
+if [[ ! "$scenario_id" =~ ^[a-z][a-z0-9-]*$ ]]; then
+  printf 'Lane "%s" must be named <layer><a|b|c>-<family>.\n' "${scenario_dir#"$repo_root/scenarios/"}" >&2
   exit 2
 fi
 
-if [[ "$lane_id" == 00a || "$lane_id" == 00c || "$lane_id" == 04c || "$lane_id" == 05c ]]; then
+if [[ "$lane_id" == 00a-foundry-core || "$lane_id" == 00c-foundry-core || "$lane_id" == 04c-standard-setup-apim || "$lane_id" == 02c-standard-setup-tools ]]; then
   command -v jq >/dev/null 2>&1 || { printf 'jq is required to validate APIM callers.\n' >&2; exit 2; }
   if ! validate_apim_principal_ids "${AZURE_APIM_ALLOWED_PRINCIPAL_IDS:-[]}"; then
     printf 'AZURE_APIM_ALLOWED_PRINCIPAL_IDS must be a JSON array of at most 100 Entra object IDs.\n' >&2
@@ -104,10 +110,10 @@ if [[ "$lane_id" == 00a || "$lane_id" == 00c || "$lane_id" == 04c || "$lane_id" 
 fi
 
 managed_compute_settings=()
-if [[ "$scenario_id" == 06 ]]; then
+if [[ "$scenario_id" == managed-compute ]]; then
   for variable in AZURE_MANAGED_COMPUTE_MODEL_ID AZURE_MANAGED_COMPUTE_DEPLOYMENT_TEMPLATE_ID AZURE_MANAGED_COMPUTE_ACCELERATOR_TYPE; do
     if [[ -z "${!variable:-}" ]]; then
-      printf 'Required value %s is missing in .env for level 06.\n' "$variable" >&2
+      printf 'Required value %s is missing in .env for scenario managed-compute.\n' "$variable" >&2
       exit 2
     fi
   done
@@ -151,6 +157,58 @@ if [[ "$scenario_id" == 06 ]]; then
   )
 fi
 
+if [[ "$scenario_id" == document-intelligence && ! "${AZURE_DOCUMENT_INTELLIGENCE_SKU:-S0}" =~ ^(F0|S0)$ ]]; then
+  printf 'AZURE_DOCUMENT_INTELLIGENCE_SKU must be F0 or S0.\n' >&2
+  exit 2
+fi
+
+content_understanding_settings=()
+if [[ "$scenario_id" == content-understanding ]]; then
+  case "$AZURE_LOCATION" in
+    swedencentral|westeurope|australiaeast|canadacentral|eastus|eastus2|japaneast|southcentralus|southeastasia|uksouth|westus|westus3) ;;
+    *)
+      printf 'Content Understanding does not support AZURE_LOCATION=%s. Set a supported region, for example swedencentral.\n' "$AZURE_LOCATION" >&2
+      exit 2
+      ;;
+  esac
+  cu_completion_model="${AZURE_CU_COMPLETION_MODEL:-gpt-4.1}"
+  cu_completion_version="${AZURE_CU_COMPLETION_MODEL_VERSION:-2025-04-14}"
+  cu_completion_sku="${AZURE_CU_COMPLETION_MODEL_SKU:-GlobalStandard}"
+  cu_completion_capacity="${AZURE_CU_COMPLETION_MODEL_CAPACITY:-10}"
+  cu_embedding_model="${AZURE_CU_EMBEDDING_MODEL:-text-embedding-3-large}"
+  cu_embedding_version="${AZURE_CU_EMBEDDING_MODEL_VERSION:-1}"
+  cu_embedding_sku="${AZURE_CU_EMBEDDING_MODEL_SKU:-GlobalStandard}"
+  cu_embedding_capacity="${AZURE_CU_EMBEDDING_MODEL_CAPACITY:-1}"
+  for value in "$cu_completion_model" "$cu_completion_version" "$cu_embedding_model" "$cu_embedding_version"; do
+    if [[ ! "$value" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$ ]]; then
+      printf 'Content Understanding model names and versions have an invalid format.\n' >&2
+      exit 2
+    fi
+  done
+  for value in "$cu_completion_sku" "$cu_embedding_sku"; do
+    if [[ ! "$value" =~ ^(Standard|GlobalStandard|DataZoneStandard)$ ]]; then
+      printf 'Content Understanding model SKU must be Standard, GlobalStandard or DataZoneStandard.\n' >&2
+      exit 2
+    fi
+  done
+  for value in "$cu_completion_capacity" "$cu_embedding_capacity"; do
+    if [[ ! "$value" =~ ^[1-9][0-9]{0,9}$ ]] || (( value > 2147483647 )); then
+      printf 'Content Understanding model capacity must be a positive 32-bit integer.\n' >&2
+      exit 2
+    fi
+  done
+  content_understanding_settings=(
+    "AZURE_CU_COMPLETION_MODEL=$cu_completion_model"
+    "AZURE_CU_COMPLETION_MODEL_VERSION=$cu_completion_version"
+    "AZURE_CU_COMPLETION_MODEL_SKU=$cu_completion_sku"
+    "AZURE_CU_COMPLETION_MODEL_CAPACITY=$cu_completion_capacity"
+    "AZURE_CU_EMBEDDING_MODEL=$cu_embedding_model"
+    "AZURE_CU_EMBEDDING_MODEL_VERSION=$cu_embedding_version"
+    "AZURE_CU_EMBEDDING_MODEL_SKU=$cu_embedding_sku"
+    "AZURE_CU_EMBEDDING_MODEL_CAPACITY=$cu_embedding_capacity"
+  )
+fi
+
 cd "$scenario_dir"
 
 azd_environment_name="$AZURE_ENV_NAME"
@@ -181,7 +239,7 @@ assert_environment_binding() {
   fi
 }
 
-assert_environment_binding FOUNDRY_SCENARIO_LEVEL_ID "$scenario_id"
+assert_environment_binding FOUNDRY_SCENARIO_ID "$scenario_id"
 assert_environment_binding FOUNDRY_SCENARIO_LANE_ID "$lane_id"
 assert_environment_binding FOUNDRY_NETWORK_PROFILE "$network_profile"
 assert_environment_binding FOUNDRY_AZD_ENVIRONMENT "$azd_environment_name"
@@ -190,7 +248,7 @@ assert_environment_binding AZURE_SUBSCRIPTION_ID "$AZURE_SUBSCRIPTION_ID"
 assert_environment_binding AZURE_LOCATION "$AZURE_LOCATION"
 
 deployer_settings=()
-if [[ "$lane_id" == 00a ]]; then
+if [[ "$lane_id" == 00a-foundry-core || "$lane_id" == 02a-document-intelligence || "$lane_id" == 02a-content-understanding ]]; then
   deployer_type=$(az account show \
     --subscription "$AZURE_SUBSCRIPTION_ID" \
     --query user.type \
@@ -211,7 +269,7 @@ fi
 
 model_name="${AZURE_DEFAULT_MODEL:-gpt-5-mini}"
 model_version="${AZURE_DEFAULT_MODEL_VERSION:-2025-08-07}"
-if [[ "$lane_id" == 00a ]]; then
+if [[ "$lane_id" == 00a-foundry-core ]]; then
   model_name='gpt-4.1-mini'
   model_version='2025-04-14'
 fi
@@ -246,11 +304,12 @@ else
 fi
 
 apim_tokens_per_minute_default=5000
-[[ "$lane_id" != 00a && "$lane_id" != 00c ]] || apim_tokens_per_minute_default=0
+# In lanes 00a-foundry-core and 00c-foundry-core the token limit is an opt-in demonstration: 0 keeps the gateway without a limit.
+[[ "$lane_id" != 00a-foundry-core && "$lane_id" != 00c-foundry-core ]] || apim_tokens_per_minute_default=0
 
 azd env set \
   --environment "$azd_environment_name" \
-  "FOUNDRY_SCENARIO_LEVEL_ID=$scenario_id" \
+  "FOUNDRY_SCENARIO_ID=$scenario_id" \
   "FOUNDRY_SCENARIO_LANE_ID=$lane_id" \
   "FOUNDRY_NETWORK_PROFILE=$network_profile" \
   "FOUNDRY_AZD_ENVIRONMENT=$azd_environment_name" \
@@ -263,6 +322,7 @@ azd env set \
   "AZURE_DEFAULT_MODEL_VERSION=$model_version" \
   "AZURE_DEFAULT_MODEL_SKU=${AZURE_DEFAULT_MODEL_SKU:-GlobalStandard}" \
   "AZURE_DEFAULT_MODEL_CAPACITY=${AZURE_DEFAULT_MODEL_CAPACITY:-30}" \
+  "AZURE_DOCUMENT_INTELLIGENCE_SKU=${AZURE_DOCUMENT_INTELLIGENCE_SKU:-S0}" \
   "AZURE_ENABLE_JUMPBOX=${AZURE_ENABLE_JUMPBOX:-false}" \
   "AZURE_JUMPBOX_SSH_PUBLIC_KEY=${AZURE_JUMPBOX_SSH_PUBLIC_KEY:-}" \
   "AZURE_APIM_PUBLISHER_EMAIL=${AZURE_APIM_PUBLISHER_EMAIL:-platform-team@example.com}" \
@@ -275,6 +335,7 @@ azd env set \
   "AZURE_APIM_TOKENS_PER_MINUTE=${AZURE_APIM_TOKENS_PER_MINUTE:-$apim_tokens_per_minute_default}" \
   "AZURE_ENABLE_TOOL_PROBE=${AZURE_ENABLE_TOOL_PROBE:-true}" \
   "${deployer_settings[@]}" \
+  "${content_understanding_settings[@]}" \
   "${managed_compute_settings[@]}"
 
 printf 'Prepared azd environment "%s" for lane "%s" with resource group "%s".\n' "$azd_environment_name" "${scenario_dir#"$repo_root/scenarios/"}" "$resource_group"

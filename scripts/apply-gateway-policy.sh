@@ -11,8 +11,8 @@ lane_id="$1"
 environment_name="$2"
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 case "$lane_id" in
-  00a) scenario_dir="$repo_root/scenarios/00-foundry-core/00a-foundry-core-public" ;;
-  00c) scenario_dir="$repo_root/scenarios/00-foundry-core/00c-foundry-core-byo-vnet" ;;
+  00a) scenario_dir="$repo_root/scenarios/00-models/00a-foundry-core" ;;
+  00c) scenario_dir="$repo_root/scenarios/00-models/00c-foundry-core" ;;
   *) printf 'Lane must be 00a or 00c.\n' >&2; exit 2 ;;
 esac
 source "$repo_root/scripts/security-checks.sh"

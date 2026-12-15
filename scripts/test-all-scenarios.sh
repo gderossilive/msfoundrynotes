@@ -23,7 +23,7 @@ case "$mode" in
     ;;
 esac
 
-mapfile -t scenarios < <(find "$repo_root/scenarios" -mindepth 3 -maxdepth 3 -type f -name azure.yaml -printf '%h\n' | sort)
+mapfile -t scenarios < <(find "$repo_root/scenarios" -mindepth 3 -maxdepth 4 -type f -name azure.yaml -not -path "*/.azure/*" -printf '%h\n' | sort)
 [[ "${#scenarios[@]}" -gt 0 ]] || {
   printf '[FAIL] No deployable scenario lanes were found.\n' >&2
   exit 1
@@ -36,6 +36,8 @@ fi
 if [[ "$mode" == --static ]]; then
   bash "$repo_root/scripts/test-bootstrap-scenario-env.sh"
   bash "$repo_root/scripts/test-scenario-metadata.sh"
+  bash "$repo_root/scripts/test-create-agent.sh"
+  bash "$repo_root/scripts/test-create-agent.sh"
 fi
 
 for scenario_dir in "${scenarios[@]}"; do

@@ -2,7 +2,8 @@
 
 Run the local checks before provisioning. Live checks and inference require a
 separately authorized Azure deployment and can incur costs. The current package
-contains the 00a public lane and the independent 00c BYO VNet lane.
+contains the 00a public lane and the independent 00c BYO VNet lane of layer 00 (Models), and the
+`01a-basic-setup` and `01c-basic-setup` lanes of layer 01 (Agents).
 
 These technical packages support the Microsoft Foundry Notes episodes listed in
 the [repository README](../README.md#published-episodes): the 00a and 00c Foundry
@@ -22,13 +23,13 @@ bash scripts/test-all-scenarios.sh --static
 ```
 
 The runner checks bootstrap and scenario metadata with mocked Azure commands,
-then compiles both lanes and validates their scenario contracts, including the
+then compiles every lane and validates their scenario contracts, including the
 separately applied 00c gateway policy. It does
 not call Azure provisioning APIs. Core has no scenario-local blog requirement.
 
 The 00a static suite also runs the seven Python unit-test modules with Azure
 access mocked, including deterministic fine-tuning preparation and job contracts.
-To run only those tests from `scenarios/00-foundry-core/app`:
+To run only those tests from `scenarios/00-models/app`:
 
 ```bash
 python -m unittest -v \
@@ -46,9 +47,9 @@ contract coverage is required; otherwise those optional tests report skips.
 Static checks also validate the opt-in monitoring/gateway Bicep contracts,
 the shared policy and per-caller budget defaults. These checks do not
 provision Azure resources or prove live ingestion/enforcement.
-See the [monitoring](../scenarios/00-foundry-core/app/monitor_model-explained.md),
-[gateway](../scenarios/00-foundry-core/app/public_gateway-explained.md) and
-[token demo](../scenarios/00-foundry-core/app/token_limit_demo-explained.md)
+See the [monitoring](../scenarios/00-models/app/monitor_model-explained.md),
+[gateway](../scenarios/00-models/app/public_gateway-explained.md) and
+[token demo](../scenarios/00-models/app/token_limit_demo-explained.md)
 guides for historical live evidence and separately authorized reproduction.
 
 `python fine_tune_documents.py prepare` is also local-only. It generates ignored
@@ -62,7 +63,7 @@ Compile the parameter files as well, using either their defaults or explicitly
 exported non-secret model settings:
 
 ```bash
-for parameters in scenarios/00-foundry-core/*/infra/main.bicepparam; do
+for parameters in scenarios/00-models/*/infra/main.bicepparam; do
   az bicep build-params --file "$parameters" --stdout >/dev/null || exit 1
 done
 ```
@@ -73,7 +74,7 @@ From the lane you actually deployed, set the exact lane-local environment name.
 The value below is an example, not a discovered deployment:
 
 ```bash
-cd scenarios/00-foundry-core/00a-foundry-core-public
+cd scenarios/00-models/00a-foundry-core
 export TEST_AZD_ENV=dev
 azd env get-value AZURE_RESOURCE_GROUP --environment "$TEST_AZD_ENV"
 azd env get-value AZURE_SUBSCRIPTION_ID --environment "$TEST_AZD_ENV"
@@ -95,7 +96,7 @@ model endpoint.
 
 For the repository's Python inference client, setup instructions, and mocked
 unit tests, see the
-[Chat Completions sample](../scenarios/00-foundry-core/app/README.md).
+[Chat Completions sample](../scenarios/00-models/app/README.md).
 
 ## Caller authorization
 
@@ -121,7 +122,7 @@ authentication and inference commands.
 
 ## Fine-tuning live workflow
 
-The [fine-tuning guide](../scenarios/00-foundry-core/app/README.md#document-classification-fine-tuning-00a)
+The [fine-tuning guide](../scenarios/00-models/app/README.md#document-classification-fine-tuning-00a)
 documents the separately executed baseline, submission, monitoring, checkpoint
 validation, final held-out test, and cleanup. None is run by local static tests
 or lane provisioning. Obtain approval for training, deployment, inference, and

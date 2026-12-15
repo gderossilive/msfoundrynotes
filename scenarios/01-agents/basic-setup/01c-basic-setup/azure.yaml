@@ -1,0 +1,11 @@
+name: foundrylab-01c-basic-setup
+resourceGroup: ${AZURE_RESOURCE_GROUP}
+infra:
+  provider: bicep
+  path: ./infra
+  module: main
+hooks:
+  postprovision:
+    shell: sh
+    run: bash ../../../../scripts/create-agent.sh .
+    continueOnError: false

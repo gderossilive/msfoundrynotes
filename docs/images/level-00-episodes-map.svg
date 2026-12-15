@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1250" viewBox="0 0 1440 1250" role="img" aria-labelledby="title description">
-  <title id="title">Level 00 Foundry Core: episodes mapped on lanes a, b and c</title>
+  <title id="title">Level 00 Models: episodes mapped on lanes a, b and c</title>
   <desc id="description">All eleven level 00 technical episodes are published on LinkedIn as of 2026-12-12, including Managed Compute. The published introduction and unnumbered Special are editorial articles outside this diagram. Lane 00b has no episode yet. The first episode of a lane deploys the lane; the others add a client, an opt-in profile or a gateway policy on top of it. The 00a Public Gateway reuses the shared APIM policy module of 00c.</desc>
   <defs>
     <style>
@@ -22,7 +22,7 @@
   <rect width="1440" height="1250" fill="#f4f7fb"/>
   <path d="M0 0H1440V8H0Z" fill="#087f72"/>
   <text x="40" y="49" class="eyebrow">MICROSOFT FOUNDRY NOTES / LEVEL 00</text>
-  <text x="40" y="99" font-size="43" font-weight="700">Foundry Core: episodes on lanes</text>
+  <text x="40" y="99" font-size="43" font-weight="700">Models: episodes on lanes</text>
   <text x="40" y="134" font-size="20" class="muted">11 episodes. The first of each lane deploys it; the others run on top of it.</text>
   <rect x="1171" y="38" width="229" height="33" rx="16" fill="#fff1cd" stroke="#dcc27f"/>
   <text x="1285" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">EPISODE PLAN</text>
@@ -172,6 +172,6 @@
 
   <rect x="40" y="1172" width="1360" height="52" rx="10" fill="#e8eff6"/>
   <text x="59" y="1203" font-size="17" font-weight="700">Shared application: one Python client family serves 00a and 00c.</text>
-  <text x="730" y="1203" class="small muted">scenarios/00-foundry-core/app/</text>
+  <text x="730" y="1203" class="small muted">scenarios/00-models/app/</text>
   <text x="40" y="1242" font-size="14" class="muted">Numbers show the editorial order within a lane. Publication status verified on 2026-12-12.</text>
 </svg>

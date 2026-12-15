@@ -8,12 +8,12 @@ if [[ $# -lt 1 || $# -gt 2 ]]; then
 fi
 
 scenario_root=$(cd "$1" && pwd)
-repo_root=$(cd "$scenario_root/../../.." && pwd)
+repo_root=$(cd "$scenario_root" && while [[ ! -f scripts/scenario-metadata.sh ]]; do cd ..; done && pwd)
 source "$repo_root/scripts/security-checks.sh"
 source "$repo_root/scripts/scenario-metadata.sh"
 resolve_scenario_lane "$repo_root" "${scenario_root#"$repo_root/scenarios/"}"
 scenario=$(basename "$scenario_root")
-scenario_id="$SCENARIO_LEVEL_ID"
+layer_id="$SCENARIO_LAYER_ID"
 lane_id="$SCENARIO_LANE_ID"
 level_root="$SCENARIO_LEVEL_DIR"
 mode="${2:---static}"
@@ -83,15 +83,15 @@ run_static() {
   az bicep build --file "$scenario_root/infra/main.bicep" --stdout >/dev/null
   pass "Bicep build"
 
-  if [[ "$lane_id" == 00a ]]; then
+  if [[ "$lane_id" == 00a-foundry-core ]]; then
     check_core_public_static
   fi
 
-  if [[ "$lane_id" == 00b || "$lane_id" == 00c ]]; then
+  if [[ "$lane_id" == 00b-foundry-core || "$lane_id" == 00c-foundry-core ]]; then
     check_core_private_static
   fi
 
-  if [[ "$lane_id" == 01c ]]; then
+  if [[ "$lane_id" == 01c-basic-setup ]]; then
     check_private_security_static
   fi
 
@@ -104,28 +104,7 @@ run_static() {
   fi
   pass "deployment independence"
 
-  if [[ "$scenario_id" == 00 ]]; then
-    return
-  fi
-
-  [[ -f "$level_root/blog/$(basename "$level_root").md" ]] || fail 'Missing level blog article'
-  local expected_sections=(
-    '## Hook iniziale'
-    '## Il problema reale'
-    '## Come Foundry affronta lo scenario'
-    '## Valore pratico'
-    '## Mini-visual'
-    '## Call to action'
-  )
-  local section_index=0
-  while IFS= read -r section; do
-    [[ "$section_index" -lt "${#expected_sections[@]}" ]] || fail 'Blog contains too many level-two sections'
-    [[ "$section" == "${expected_sections[$section_index]}" ]] \
-      || fail "Blog section $((section_index + 1)) is '$section', expected '${expected_sections[$section_index]}'"
-    section_index=$((section_index + 1))
-  done < <(grep '^## ' "$level_root/blog/$(basename "$level_root").md" || true)
-  [[ "$section_index" -eq "${#expected_sections[@]}" ]] || fail 'Blog is missing required sections'
-  pass "blog contract"
+  # Scenario blog articles are editorial content: this repository does not store them.
 }
 
 check_core_public_static() {
@@ -136,9 +115,9 @@ check_core_public_static() {
     "$level_root/app/requirements.txt" \
     "$level_root/app/test_chat_completions.py"
   do
-    [[ -f "$app_file" ]] || fail "Missing 00a application file: $app_file"
+    [[ -f "$app_file" ]] || fail "Missing 00a-foundry-core application file: $app_file"
   done
-  pass '00a application files'
+  pass '00a-foundry-core application files'
 
   local template
   template=$(az bicep build --file "$scenario_root/infra/main.bicep" --stdout)
@@ -151,16 +130,16 @@ check_core_public_static() {
              (.properties.roleDefinitionId | contains("5e0bd9bd-7b93-4f28-af87-19fc36ad61bd")) and
              (.scope | contains("Microsoft.CognitiveServices/accounts")) and
              (.dependsOn | length == 1))] | length == 1)
-  ' <<<"$template" >/dev/null || fail '00a deployer model inference role contract'
-  pass '00a deployer model inference role contract'
+  ' <<<"$template" >/dev/null || fail '00a-foundry-core deployer model inference role contract'
+  pass '00a-foundry-core deployer model inference role contract'
 
   jq -e '
     ([.resources[] | select(.type == "Microsoft.Authorization/roleAssignments") |
       select(.properties.principalType == "User" and
              (.properties.roleDefinitionId | contains("c883944f-8b7b-4483-af10-35834be79c4a")) and
              (.scope | contains("Microsoft.CognitiveServices/accounts/projects")))] | length == 1)
-  ' <<<"$template" >/dev/null || fail '00a deployer Foundry fine-tuning role contract'
-  pass '00a deployer Foundry fine-tuning role contract'
+  ' <<<"$template" >/dev/null || fail '00a-foundry-core deployer Foundry fine-tuning role contract'
+  pass '00a-foundry-core deployer Foundry fine-tuning role contract'
 }
 
 check_core_private_static() {
@@ -190,7 +169,7 @@ check_core_private_static() {
   ' <<<"$template" >/dev/null || fail 'Core private resource and security contract'
   pass 'Core private resource and security contract'
 
-  if [[ "$lane_id" == 00b ]]; then
+  if [[ "$lane_id" == 00b-foundry-core ]]; then
     jq -e '
       ([.. | objects | select(.type? == "Microsoft.Resources/deployments") |
         .properties.parameters.enableManagedNetwork.value? | select(. == true)] | length == 1) and
@@ -213,8 +192,8 @@ check_core_private_static() {
     ([.. | objects | select(.type? == "Microsoft.Resources/deployments") |
       .properties.parameters.enableManagedNetwork.value? | select(. == true)] | length == 0) and
     ([.. | objects | select(.type? == "Microsoft.CognitiveServices/accounts/managedNetworks")] | length == 0)
-  ' <<<"$template" >/dev/null || fail '00c must not configure agent network injection or a managed network'
-  pass '00c has no agent network injection or managed network'
+  ' <<<"$template" >/dev/null || fail '00c-foundry-core must not configure agent network injection or a managed network'
+  pass '00c-foundry-core has no agent network injection or managed network'
 
   local policy_template shared_policy_template
   policy_template=$(az bicep build --file "$scenario_root/infra/apim-policy.bicep" --stdout)
@@ -233,7 +212,7 @@ check_core_private_static() {
     ([.. | objects | select(.type? == "Microsoft.Authorization/roleAssignments") |
       select(.properties.principalType == "ServicePrincipal" and
              (.properties.roleDefinitionId | contains("5e0bd9bd-7b93-4f28-af87-19fc36ad61bd")))] | length == 1)
-  ' <<<"$template" >/dev/null || fail '00c API Management Developer gateway contract'
+  ' <<<"$template" >/dev/null || fail '00c-foundry-core API Management Developer gateway contract'
   jq -e '
     ([.. | objects | select(.type? == "Microsoft.ApiManagement/service/apis/policies")] | length == 1) and
     ([.. | objects | select(.type? == "Microsoft.ApiManagement/service/apis/policies") |
@@ -241,7 +220,7 @@ check_core_private_static() {
     (.resources.policyContent.type == "Microsoft.Resources/deployments") and
     (.resources.policyContent.properties.parameters | has("allowedPrincipalIds") and
       has("tokensPerMinute") and has("enableUsageMetrics"))
-  ' <<<"$policy_template" >/dev/null || fail '00c policy must be rendered by the shared Foundry chat policy module'
+  ' <<<"$policy_template" >/dev/null || fail '00c-foundry-core policy must be rendered by the shared Foundry chat policy module'
   jq -e '
     (.variables.policy | contains("validate-azure-ad-token") and
       contains("authentication-managed-identity") and
@@ -249,8 +228,8 @@ check_core_private_static() {
     (.variables.callerAuthorizationPolicy | contains("ALLOWED_PRINCIPAL_IDS_PLACEHOLDER") and
       contains("<set-status code=\"403\"")) and
     (.outputs.policyXml.type == "string")
-  ' <<<"$shared_policy_template" >/dev/null || fail '00c separate API Management policy contract'
-  pass '00c API Management policy contract'
+  ' <<<"$shared_policy_template" >/dev/null || fail '00c-foundry-core separate API Management policy contract'
+  pass '00c-foundry-core API Management policy contract'
 
   local candidate
   for candidate in 0 600 10000000; do
@@ -274,8 +253,8 @@ check_core_private_static() {
     (.variables.policy |
       (index("CALLER_AUTHORIZATION_PLACEHOLDER") < index("TOKEN_LIMIT_PLACEHOLDER")) and
       (index("TOKEN_LIMIT_PLACEHOLDER") < index("<authentication-managed-identity")))
-  ' <<<"$shared_policy_template" >/dev/null || fail '00c token limit must be opt-in, caller-keyed and ordered after authorization'
-  pass '00c opt-in per-caller token limit contract'
+  ' <<<"$shared_policy_template" >/dev/null || fail '00c-foundry-core token limit must be opt-in, caller-keyed and ordered after authorization'
+  pass '00c-foundry-core opt-in per-caller token limit contract'
 
   jq -e '
     .parameters.enableUsageMetrics.defaultValue == false and
@@ -289,11 +268,11 @@ check_core_private_static() {
     (.variables.policy |
       (index("TOKEN_LIMIT_PLACEHOLDER") < index("USAGE_METRIC_PLACEHOLDER")) and
       (index("USAGE_METRIC_PLACEHOLDER") < index("<authentication-managed-identity")))
-  ' <<<"$shared_policy_template" >/dev/null || fail '00c usage metrics must be opt-in, caller-keyed and ordered after authorization'
+  ' <<<"$shared_policy_template" >/dev/null || fail '00c-foundry-core usage metrics must be opt-in, caller-keyed and ordered after authorization'
   jq -e '
     ([.. | objects | select(.type? == "Microsoft.Resources/deployments" and
       (.condition? // "" | contains("enableUsageMetrics")))] | length == 1)
-  ' <<<"$policy_template" >/dev/null || fail '00c monitoring resources must be deployed only when usage metrics are enabled'
+  ' <<<"$policy_template" >/dev/null || fail '00c-foundry-core monitoring resources must be deployed only when usage metrics are enabled'
 
   local usage_template
   usage_template=$(az bicep build --file "$repo_root/modules/apim/foundry-usage-metrics/main.bicep" --stdout)
@@ -312,8 +291,8 @@ check_core_private_static() {
       (.properties | has("request") | not) and (.properties | has("response") | not))] | length == 1) and
     ([.. | objects | select(.type? == "Microsoft.OperationalInsights/workspaces" and
       .properties.retentionInDays == 30)] | length == 1)
-  ' <<<"$usage_template" >/dev/null || fail '00c usage metrics resources must use Entra ingestion and never log bodies'
-  pass '00c opt-in usage metrics contract'
+  ' <<<"$usage_template" >/dev/null || fail '00c-foundry-core usage metrics resources must use Entra ingestion and never log bodies'
+  pass '00c-foundry-core opt-in usage metrics contract'
 }
 
 run_live() {
@@ -360,19 +339,19 @@ run_live() {
   account_local_auth=$(az cognitiveservices account show --name "$account" --resource-group "$resource_group" --query properties.disableLocalAuth -o tsv)
 
   case "$lane_id" in
-    00a|01a)
+    00a-foundry-core|01a-basic-setup)
       assert_value "Foundry public network access" "Enabled" "$account_pna"
       assert_value "Foundry local auth" "true" "$account_local_auth"
       ;;
-    02a)
+    01a-standard-setup)
       assert_value "Foundry public network access" "Enabled" "$account_pna"
       assert_value "Foundry local auth" "true" "$account_local_auth"
       ;;
-    03a|04a|05a)
+    01a-standard-setup-uami|04a-standard-setup-apim|02a-standard-setup-tools)
       assert_value "Foundry public network access" "Enabled" "$account_pna"
       assert_value "Foundry local auth" "true" "$account_local_auth"
       ;;
-    00b|00c|01c)
+    00b-foundry-core|00c-foundry-core|01c-basic-setup)
       assert_value "Foundry public network access" "Disabled" "$account_pna"
       assert_value "Foundry local auth" "true" "$account_local_auth"
       ;;
@@ -389,18 +368,18 @@ run_live() {
       --url "https://management.azure.com${capability_host}?api-version=2025-04-01-preview" \
       --query properties.provisioningState -o tsv)
     assert_value "capability host state" "Succeeded" "$host_state"
-  elif [[ "$lane_id" == 01a || "$lane_id" == 02a || "$lane_id" == 03a || "$lane_id" == 04a || "$lane_id" == 05a ]]; then
+  elif [[ "$lane_id" == 01a-basic-setup || "$lane_id" == 01a-standard-setup || "$lane_id" == 01a-standard-setup-uami || "$lane_id" == 04a-standard-setup-apim || "$lane_id" == 02a-standard-setup-tools ]]; then
     fail "Lane $lane_id must expose a capability host"
   else
     pass "no capability host required"
   fi
 
-  if [[ "$scenario_id" != 00 ]]; then
+  if [[ "$layer_id" != 00 ]]; then
     check_prompt_agent "$account" "$project"
   fi
 
   case "$lane_id" in
-    00b|00c)
+    00b-foundry-core|00c-foundry-core)
       check_private_endpoint 'Foundry private endpoint' "$account_id"
       local endpoint_id endpoint_state dns_count account_identity project_identity
       endpoint_id=$(get_env_value AZURE_AI_PRIVATE_ENDPOINT_ID)
@@ -417,7 +396,7 @@ run_live() {
         --query identity.type -o tsv)
       assert_value 'Core account identity' 'SystemAssigned' "$account_identity"
       assert_value 'Core project identity' 'SystemAssigned' "$project_identity"
-      if [[ "$lane_id" == 00b ]]; then
+      if [[ "$lane_id" == 00b-foundry-core ]]; then
         local managed_network_id isolation_mode managed_injection outbound_target
         managed_network_id=$(get_env_value AZURE_AI_MANAGED_NETWORK_ID)
         [[ -n "$managed_network_id" ]] || fail 'Core managed network output is missing'
@@ -437,16 +416,16 @@ run_live() {
         apim_principal=$(get_env_value AZURE_APIM_PRINCIPAL_ID)
         apim_subnet_id=$(get_env_value AZURE_APIM_SUBNET_ID)
         [[ -n "$apim_id" && -n "$apim_name" && -n "$apim_principal" && -n "$apim_subnet_id" ]] \
-          || fail '00c API Management outputs are missing'
+          || fail '00c-foundry-core API Management outputs are missing'
         apim_state=$(az rest --method get --url "https://management.azure.com${apim_id}?api-version=2024-05-01" \
           --query properties.provisioningState -o tsv)
         apim_sku=$(az rest --method get --url "https://management.azure.com${apim_id}?api-version=2024-05-01" \
           --query sku.name -o tsv)
         apim_network_type=$(az rest --method get --url "https://management.azure.com${apim_id}?api-version=2024-05-01" \
           --query properties.virtualNetworkType -o tsv)
-        assert_value '00c API Management provisioning state' 'Succeeded' "$apim_state"
-        assert_value '00c API Management SKU' 'Developer' "$apim_sku"
-        assert_value '00c API Management network mode' 'External' "$apim_network_type"
+        assert_value '00c-foundry-core API Management provisioning state' 'Succeeded' "$apim_state"
+        assert_value '00c-foundry-core API Management SKU' 'Developer' "$apim_sku"
+        assert_value '00c-foundry-core API Management network mode' 'External' "$apim_network_type"
         local apim_delegation apim_nsg apim_role chat_api
         apim_delegation=$(az network vnet subnet show --ids "$apim_subnet_id" --query 'length(delegations)' -o tsv)
         apim_nsg=$(az network vnet subnet show --ids "$apim_subnet_id" --query networkSecurityGroup.id -o tsv)
@@ -454,18 +433,18 @@ run_live() {
           --query "[?roleDefinitionName=='Cognitive Services OpenAI User'] | length(@)" -o tsv)
         chat_api=$(az rest --method get --url "https://management.azure.com${apim_id}/apis/foundry-chat-completions?api-version=2024-05-01" \
           --query properties.path -o tsv)
-        assert_value '00c API Management subnet delegations' '0' "$apim_delegation"
-        [[ -n "$apim_nsg" ]] || fail '00c API Management subnet is missing its NSG'
-        pass '00c API Management subnet NSG'
-        [[ "$apim_role" -ge 1 ]] || fail '00c API Management is missing Cognitive Services OpenAI User'
-        pass '00c API Management backend RBAC'
-        assert_value '00c API Management Chat API' 'openai/v1' "$chat_api"
+        assert_value '00c-foundry-core API Management subnet delegations' '0' "$apim_delegation"
+        [[ -n "$apim_nsg" ]] || fail '00c-foundry-core API Management subnet is missing its NSG'
+        pass '00c-foundry-core API Management subnet NSG'
+        [[ "$apim_role" -ge 1 ]] || fail '00c-foundry-core API Management is missing Cognitive Services OpenAI User'
+        pass '00c-foundry-core API Management backend RBAC'
+        assert_value '00c-foundry-core API Management Chat API' 'openai/v1' "$chat_api"
       fi
       ;;
-    02a|03a|04a|05a)
+    01a-standard-setup|01a-standard-setup-uami|04a-standard-setup-apim|02a-standard-setup-tools)
       check_standard_public "$resource_group" "$project" "$principal"
       ;;
-    01c)
+    01c-basic-setup)
       check_private_basic "$resource_group" "$account_id"
       check_private_security_live
       ;;
@@ -552,7 +531,7 @@ cleanup_e2e_tunnel() {
 }
 
 run_e2e() {
-  [[ "$lane_id" == 01c ]] || fail "Generic e2e mode is supported for private lane 01c only; later lanes have their own suites"
+  [[ "$lane_id" == 01c-basic-setup ]] || fail "Generic e2e mode is supported for private lane 01c-basic-setup only; later lanes have their own suites"
   require_command az
   require_command ssh
   require_command setsid

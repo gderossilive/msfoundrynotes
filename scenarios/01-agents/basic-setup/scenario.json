@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 2,
+  "layer": "01",
+  "slug": "basic-setup",
+  "lanes": ["01a-basic-setup", "01c-basic-setup"]
+}

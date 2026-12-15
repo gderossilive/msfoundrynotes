@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 2,
+  "layer": "00",
+  "slug": "foundry-core",
+  "lanes": ["00a-foundry-core", "00c-foundry-core"]
+}
