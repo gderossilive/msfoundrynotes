@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1416" viewBox="0 0 1440 1416" role="img" aria-labelledby="title description">
+<title id="title">Layer 01 Agents: episodes on lanes</title>
+<desc id="description">Level 01 as families of lanes. Columns are networks: 01a public, 01b managed VNet, 01c BYO VNet. Basic Setup has lanes 01a-basic-setup (verified live on 2026-12-15) and 01c-basic-setup, and no managed-vnet lane. Its app folder holds the Prompt Agents and Copilot Harness drafts, which run on the public lane 01a-basic-setup, or on 00a-foundry-core. Standard Setup has 01a and 01c lanes and a planned 01b lane from Microsoft template 18. Standard plus UAMI has 01a and 01c lanes. Setup episodes are planned for Basic Setup and Standard Setup. Voice agents, hosted agents, the Responses API and publishing are proposed; A2A appears only as plan item G5, behind the gateway; T6, T7 and T7b are provisional proposals. No level 01 episode is published yet.</desc>
+<defs><style>
+  text { font-family: "Segoe UI", Arial, sans-serif; }
+  .mono { font-family: Consolas, "Liberation Mono", monospace; }
+</style></defs>
+<rect width="1440" height="1416" fill="#f4f7fb"/>
+<path d="M0 0H1440V8H0Z" fill="#087f72"/>
+<text x="40" y="49" style="fill:#036958;font-size:15px;font-weight:700;letter-spacing:2px">MICROSOFT FOUNDRY NOTES / LEVEL 01</text>
+<text x="40" y="99" style="fill:#172b4d;font-size:43px;font-weight:700">Agents: episodes on lanes</text>
+<text x="40" y="134" style="fill:#52647a;font-size:20px">A setup is a family of lanes. The prompt-agent clients belong to Basic Setup and run on its public lane.</text>
+<rect x="1171" y="38" width="229" height="33" rx="16" fill="#fff1cd" stroke="#dcc27f" stroke-width="1"/>
+<text x="1285.5" y="60" text-anchor="middle" style="fill:#854d0e;font-size:14px;font-weight:700;letter-spacing:1px">EPISODE PLAN</text>
+<rect x="40" y="160" width="170" height="64" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="40" y="160" width="6" height="64" rx="3" fill="#5b6b82"/>
+<text x="60" y="188" style="fill:#172b4d;font-size:19px;font-weight:700">Setup</text>
+<text x="60" y="210" style="fill:#52647a;font-size:14px">family and its app/</text>
+<rect x="230" y="160" width="380" height="64" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="230" y="160" width="6" height="64" rx="3" fill="#167ba8"/>
+<text x="253" y="188" class="mono" style="fill:#172b4d;font-size:19px;font-weight:700">01a</text>
+<text x="295.3125" y="188" style="fill:#172b4d;font-size:19px;font-weight:700">/ Public</text>
+<text x="253" y="210" style="fill:#52647a;font-size:14px">Letter a: Entra ID, public endpoints</text>
+<rect x="625" y="160" width="380" height="64" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="625" y="160" width="6" height="64" rx="3" fill="#6d62b5"/>
+<text x="648" y="188" class="mono" style="fill:#172b4d;font-size:19px;font-weight:700">01b</text>
+<text x="690.3125" y="188" style="fill:#172b4d;font-size:19px;font-weight:700">/ Managed VNet</text>
+<text x="648" y="210" style="fill:#52647a;font-size:14px">Letter b: Foundry-managed network</text>
+<rect x="1020" y="160" width="380" height="64" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="1020" y="160" width="6" height="64" rx="3" fill="#087f72"/>
+<text x="1043" y="188" class="mono" style="fill:#172b4d;font-size:19px;font-weight:700">01c</text>
+<text x="1085.3125" y="188" style="fill:#172b4d;font-size:19px;font-weight:700">/ BYO VNet</text>
+<text x="1043" y="210" style="fill:#52647a;font-size:14px">Letter c: customer VNet, Private Link</text>
+<rect x="40" y="240" width="170" height="100" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="40" y="240" width="6" height="100" rx="3" fill="#5b6b82"/>
+<text x="60" y="268" class="mono" style="fill:#172b4d;font-size:12px;font-weight:700">basic-setup</text>
+<text x="60" y="290" style="fill:#172b4d;font-size:15px;font-weight:700">Basic Setup</text>
+<text x="60" y="309" style="fill:#52647a;font-size:12px">Episode planned</text>
+<text x="60" y="325" style="fill:#52647a;font-size:12px">Templates 40 · 11</text>
+<rect x="230" y="240" width="380" height="348" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="260" cy="274" r="15" fill="#167ba8"/>
+<text x="260" y="279.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">a</text>
+<text x="290" y="280" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01a-basic-setup</text>
+<text x="290" y="302" style="fill:#52647a;font-size:15px">Capability hosts, managed agent data</text>
+<rect x="290" y="310" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="324.1171875" y="325" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="368.234375" y="326" style="fill:#52647a;font-size:13px;font-weight:700">Verified live 2026-12-15</text>
+<rect x="625" y="240" width="380" height="100" rx="10" fill="#f3f4f6" stroke="#c5ccd6" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="655" cy="274" r="15" fill="#9aa7b8"/>
+<text x="655" y="279.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">b</text>
+<text x="685" y="280" style="fill:#65758b;font-size:19px;font-weight:700">Not planned</text>
+<text x="685" y="302" style="fill:#52647a;font-size:14px">No Microsoft template found for this</text>
+<text x="685" y="320" style="fill:#52647a;font-size:14px">combination (checked 2026-12-14)</text>
+<rect x="1020" y="240" width="380" height="100" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="1050" cy="274" r="15" fill="#087f72"/>
+<text x="1050" y="279.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">c</text>
+<text x="1080" y="280" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01c-basic-setup</text>
+<text x="1080" y="302" style="fill:#52647a;font-size:15px">Agent subnet injection, private tracing</text>
+<rect x="1080" y="310" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="1114.1171875" y="325" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="1158.234375" y="326" style="fill:#52647a;font-size:13px;font-weight:700">Implemented, no live run</text>
+<rect x="40" y="364" width="170" height="212" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="40" y="364" width="6" height="212" rx="3" fill="#5b6b82"/>
+<text x="60" y="394" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">app/</text>
+<text x="60" y="418" style="fill:#52647a;font-size:12px">Python clients shared</text>
+<text x="60" y="434" style="fill:#52647a;font-size:12px">by the lanes of the</text>
+<text x="60" y="450" style="fill:#52647a;font-size:12px">family</text>
+<text x="60" y="478" class="mono" style="fill:#0f5c80;font-size:12px;font-weight:700">basic-setup/app/</text>
+<path d="M43 340V364" stroke="#5b6b82" stroke-width="3"/>
+<text x="246" y="354" style="fill:#0f5c80;font-size:12px;font-weight:700">Clients that run on this lane</text>
+<rect x="242" y="364" width="356" height="100" rx="10" fill="#fff7e0" stroke="#e6cf93" stroke-width="1"/>
+<circle cx="272" cy="397" r="15" fill="#167ba8"/>
+<text x="272" y="402.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">1</text>
+<text x="302" y="404" style="fill:#172b4d;font-size:21px;font-weight:700">Prompt Agents</text>
+<text x="302" y="426" style="fill:#52647a;font-size:15px">Function tool on the default runtime</text>
+<rect x="302" y="434" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="339.6796875" y="449" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="387.359375" y="450" style="fill:#52647a;font-size:13px;font-weight:700">Draft in articles/</text>
+<path d="M272 464V476" stroke="#c4d2de" stroke-width="4"/>
+<rect x="242" y="476" width="356" height="100" rx="10" fill="#fff7e0" stroke="#e6cf93" stroke-width="1"/>
+<circle cx="272" cy="509" r="15" fill="#167ba8"/>
+<text x="272" y="514.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">2</text>
+<text x="302" y="516" style="fill:#172b4d;font-size:21px;font-weight:700">Copilot Harness</text>
+<text x="302" y="538" style="fill:#52647a;font-size:15px">Preview runtime vs. the default</text>
+<rect x="302" y="546" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="339.6796875" y="561" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="387.359375" y="562" style="fill:#52647a;font-size:13px;font-weight:700">Draft in articles/</text>
+<rect x="625" y="392" width="775" height="156" rx="10" fill="#ffffff" stroke="#cddfe9" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="625" y="392" width="6" height="156" rx="3" fill="#167ba8"/>
+<text x="649" y="426" style="fill:#172b4d;font-size:18px;font-weight:700">Public lanes only</text>
+<text x="649" y="454" style="fill:#52647a;font-size:15px">The clients call the project endpoint directly, so they accept the azd environment of</text>
+<text x="649" y="476" style="fill:#52647a;font-size:15px">01a-basic-setup (verified 2026-12-15) or of 00a-foundry-core, where they were measured. The</text>
+<text x="649" y="498" style="fill:#52647a;font-size:15px">private 01c-basic-setup lane has no client path. One client family serves both drafts.</text>
+<rect x="40" y="612" width="170" height="100" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="40" y="612" width="6" height="100" rx="3" fill="#5b6b82"/>
+<text x="60" y="640" class="mono" style="fill:#172b4d;font-size:12px;font-weight:700">standard-setup</text>
+<text x="60" y="662" style="fill:#172b4d;font-size:15px;font-weight:700">Standard Setup</text>
+<text x="60" y="681" style="fill:#52647a;font-size:12px">Episode planned</text>
+<text x="60" y="697" style="fill:#52647a;font-size:12px">Templates 41 · 15 · 18</text>
+<rect x="230" y="612" width="380" height="100" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="260" cy="646" r="15" fill="#167ba8"/>
+<text x="260" y="651.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">a</text>
+<text x="290" y="652" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01a-standard-setup</text>
+<text x="290" y="674" style="fill:#52647a;font-size:15px">Own Storage, Cosmos DB and AI Search</text>
+<rect x="290" y="682" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="324.1171875" y="697" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="368.234375" y="698" style="fill:#52647a;font-size:13px;font-weight:700">Implemented, no live run</text>
+<rect x="625" y="612" width="380" height="100" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="655" cy="646" r="15" fill="#6d62b5"/>
+<text x="655" y="651.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">b</text>
+<text x="685" y="652" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01b-standard-setup</text>
+<text x="685" y="674" style="fill:#52647a;font-size:15px">Microsoft template 18</text>
+<rect x="685" y="682" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="719.1171875" y="697" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="763.234375" y="698" style="fill:#52647a;font-size:13px;font-weight:700">Planned, not developed</text>
+<rect x="1020" y="612" width="380" height="100" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="1050" cy="646" r="15" fill="#087f72"/>
+<text x="1050" y="651.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">c</text>
+<text x="1080" y="652" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01c-standard-setup</text>
+<text x="1080" y="674" style="fill:#52647a;font-size:15px">Same dependencies, private endpoints</text>
+<rect x="1080" y="682" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="1114.1171875" y="697" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="1158.234375" y="698" style="fill:#52647a;font-size:13px;font-weight:700">Implemented, no live run</text>
+<rect x="40" y="724" width="170" height="100" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="40" y="724" width="6" height="100" rx="3" fill="#5b6b82"/>
+<text x="60" y="752" class="mono" style="fill:#172b4d;font-size:12px;font-weight:700">standard-setup-uami</text>
+<text x="60" y="774" style="fill:#172b4d;font-size:15px;font-weight:700">Standard+UAMI</text>
+<text x="60" y="793" style="fill:#52647a;font-size:12px">No episode planned</text>
+<text x="60" y="809" style="fill:#52647a;font-size:12px">Template 17 (BYO)</text>
+<rect x="230" y="724" width="380" height="100" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="260" cy="758" r="15" fill="#167ba8"/>
+<text x="260" y="763.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">a</text>
+<text x="290" y="764" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01a-standard-setup-uami</text>
+<text x="290" y="786" style="fill:#52647a;font-size:15px">UAMI replaces the system identity</text>
+<rect x="290" y="794" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="324.1171875" y="809" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="368.234375" y="810" style="fill:#52647a;font-size:13px;font-weight:700">Implemented, no live run</text>
+<rect x="625" y="724" width="380" height="100" rx="10" fill="#f3f4f6" stroke="#c5ccd6" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="655" cy="758" r="15" fill="#9aa7b8"/>
+<text x="655" y="763.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">b</text>
+<text x="685" y="764" style="fill:#65758b;font-size:19px;font-weight:700">Not planned</text>
+<text x="685" y="786" style="fill:#52647a;font-size:14px">No Microsoft template found for this</text>
+<text x="685" y="804" style="fill:#52647a;font-size:14px">combination (checked 2026-12-14)</text>
+<rect x="1020" y="724" width="380" height="100" rx="10" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<circle cx="1050" cy="758" r="15" fill="#087f72"/>
+<text x="1050" y="763.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">c</text>
+<text x="1080" y="764" class="mono" style="fill:#172b4d;font-size:17px;font-weight:700">01c-standard-setup-uami</text>
+<text x="1080" y="786" style="fill:#52647a;font-size:15px">UAMI roles also on private tracing</text>
+<rect x="1080" y="794" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="1114.1171875" y="809" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="1158.234375" y="810" style="fill:#52647a;font-size:13px;font-weight:700">Implemented, no live run</text>
+<rect x="40" y="856" width="1360" height="34" rx="8" fill="#e8eff6"/>
+<rect x="40" y="856" width="6" height="34" rx="3" fill="#6d62b5"/>
+<text x="64" y="878" style="fill:#0f5c80;font-size:15px;font-weight:700;letter-spacing:1.5px">PROPOSED, NOT SCHEDULED</text>
+<text x="366.234375" y="878" style="fill:#52647a;font-size:16px">New agent types and the 2026-11-14 proposals; IDs to assign, labels T6, T7 and T7b are provisional.</text>
+<rect x="40" y="904" width="259" height="142" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="70" cy="937" r="15" fill="#5b6b82"/>
+<text x="70" y="942.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">V</text>
+<text x="100" y="944" style="fill:#172b4d;font-size:21px;font-weight:700">Voice agents</text>
+<text x="100" y="966" style="fill:#52647a;font-size:14px">Real-time voice on Voice</text>
+<text x="100" y="984" style="fill:#52647a;font-size:14px">Live and Speech; its own</text>
+<text x="100" y="1002" style="fill:#52647a;font-size:14px">family</text>
+<rect x="100" y="1010" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="134.1171875" y="1025" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="178.234375" y="1026" style="fill:#52647a;font-size:13px;font-weight:700">Proposed</text>
+<rect x="315" y="904" width="259" height="142" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="345" cy="937" r="15" fill="#5b6b82"/>
+<text x="345" y="942.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">H</text>
+<text x="375" y="944" style="fill:#172b4d;font-size:21px;font-weight:700">Hosted agents</text>
+<text x="375" y="966" style="fill:#52647a;font-size:14px">Your code, run and scaled</text>
+<text x="375" y="984" style="fill:#52647a;font-size:14px">by Foundry; its own</text>
+<text x="375" y="1002" style="fill:#52647a;font-size:14px">family</text>
+<rect x="375" y="1010" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="409.1171875" y="1025" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="453.234375" y="1026" style="fill:#52647a;font-size:13px;font-weight:700">Proposed</text>
+<rect x="590" y="904" width="259" height="142" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="620" cy="937" r="15" fill="#5b6b82"/>
+<text x="620" y="942.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">R</text>
+<text x="650" y="944" style="fill:#172b4d;font-size:21px;font-weight:700">Responses API</text>
+<text x="650" y="966" style="fill:#52647a;font-size:14px">Ephemeral agent: the</text>
+<text x="650" y="984" style="fill:#52647a;font-size:14px">definition lives in your</text>
+<text x="650" y="1002" style="fill:#52647a;font-size:14px">code</text>
+<rect x="650" y="1010" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="687.6796875" y="1025" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="735.359375" y="1026" style="fill:#52647a;font-size:13px;font-weight:700">Proposed</text>
+<rect x="865" y="904" width="259" height="142" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="895" cy="937" r="15" fill="#5b6b82"/>
+<text x="895" y="942.76" text-anchor="middle" style="fill:#ffffff;font-size:16px;font-weight:700">P</text>
+<text x="925" y="944" style="fill:#172b4d;font-size:21px;font-weight:700">Publishing</text>
+<text x="925" y="966" style="fill:#52647a;font-size:14px">Stable endpoint; Teams</text>
+<text x="925" y="984" style="fill:#52647a;font-size:14px">and Microsoft Copilot; a</text>
+<text x="925" y="1002" style="fill:#52647a;font-size:14px">capability, not a lane</text>
+<text x="925" y="1026" style="fill:#52647a;font-size:13px;font-weight:700">Proposed</text>
+<rect x="1140" y="904" width="259" height="142" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="1170" cy="937" r="19" fill="#5b6b82"/>
+<text x="1170" y="941.32" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700">A2A</text>
+<text x="1204" y="944" style="fill:#172b4d;font-size:21px;font-weight:700">A2A</text>
+<text x="1204" y="966" style="fill:#52647a;font-size:14px">Agent-to-agent protocol.</text>
+<text x="1204" y="984" style="fill:#52647a;font-size:14px">Appears only as G5,</text>
+<text x="1204" y="1002" style="fill:#52647a;font-size:14px">behind the gateway</text>
+<text x="1204" y="1026" style="fill:#52647a;font-size:13px;font-weight:700">Plan item G5</text>
+<rect x="40" y="1058" width="442" height="124" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="70" cy="1091" r="19" fill="#5b6b82"/>
+<text x="70" y="1095.32" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700">T6</text>
+<text x="104" y="1098" style="fill:#172b4d;font-size:21px;font-weight:700">Tool tax</text>
+<text x="104" y="1120" style="fill:#52647a;font-size:14px">Token cost of unused tool descriptions; needs a</text>
+<text x="104" y="1138" style="fill:#52647a;font-size:14px">demonstrated Basic Setup</text>
+<rect x="104" y="1146" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="141.6796875" y="1161" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="189.359375" y="1162" style="fill:#52647a;font-size:13px;font-weight:700">Proposed; after the first agent</text>
+<rect x="499" y="1058" width="442" height="124" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="529" cy="1091" r="19" fill="#5b6b82"/>
+<text x="529" y="1095.32" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700">T7</text>
+<text x="563" y="1098" style="fill:#172b4d;font-size:21px;font-weight:700">Triage eval contract</text>
+<text x="563" y="1120" style="fill:#52647a;font-size:14px">Five dimensions on a triage agent, with human</text>
+<text x="563" y="1138" style="fill:#52647a;font-size:14px">approval</text>
+<rect x="563" y="1146" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="600.6796875" y="1161" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="648.359375" y="1162" style="fill:#52647a;font-size:13px;font-weight:700">Proposed; after T6</text>
+<rect x="958" y="1058" width="442" height="124" rx="10" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<circle cx="988" cy="1091" r="19" fill="#5b6b82"/>
+<text x="988" y="1095.32" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700">T7b</text>
+<text x="1022" y="1098" style="fill:#172b4d;font-size:21px;font-weight:700">Agent ROI</text>
+<text x="1022" y="1120" style="fill:#52647a;font-size:14px">Value per document against cost, per agent version</text>
+<rect x="1022" y="1128" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="1059.6796875" y="1143" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="1107.359375" y="1144" style="fill:#52647a;font-size:13px;font-weight:700">Proposed; after T7</text>
+<rect x="40" y="1206" width="1360" height="124" rx="12" fill="#ffffff" stroke="#cddfe9" stroke-width="1"/>
+<rect x="58" y="1224" width="26" height="20" rx="5" fill="#e0eefa" stroke="#6fa8d6" stroke-width="1"/>
+<text x="94" y="1239" style="fill:#52647a;font-size:15px">Published on LinkedIn</text>
+<rect x="520" y="1224" width="26" height="20" rx="5" fill="#fff7e0" stroke="#e6cf93" stroke-width="1"/>
+<text x="556" y="1239" style="fill:#52647a;font-size:15px">Draft in articles/, not published</text>
+<rect x="982" y="1224" width="26" height="20" rx="5" fill="#f5f3ff" stroke="#c3bce8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1018" y="1239" style="fill:#52647a;font-size:15px">Planned or proposed, not developed</text>
+<rect x="58" y="1256" width="26" height="20" rx="5" fill="#eef6f1" stroke="#b7d3c4" stroke-width="1"/>
+<text x="94" y="1271" style="fill:#52647a;font-size:15px">Lane implemented, no episode yet</text>
+<rect x="520" y="1256" width="26" height="20" rx="5" fill="#f3f4f6" stroke="#c5ccd6" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="556" y="1271" style="fill:#52647a;font-size:15px">No Microsoft template: not planned</text>
+<text x="982" y="1271" style="fill:#52647a;font-size:15px">No level 01 episode is published yet.</text>
+<rect x="58" y="1286" width="68" height="22" rx="11" fill="#087f72"/>
+<text x="92.1171875" y="1301" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">INFRA</text>
+<text x="136.234375" y="1303" style="fill:#52647a;font-size:15px">Deploys a lane or a family</text>
+<rect x="520" y="1286" width="75" height="22" rx="11" fill="#176b87"/>
+<text x="557.6796875" y="1301" text-anchor="middle" style="fill:#ffffff;font-size:12px;font-weight:700;letter-spacing:1px">CLIENT</text>
+<text x="605.359375" y="1303" style="fill:#52647a;font-size:15px">Local script on a deployed lane</text>
+<text x="40" y="1358" style="fill:#52647a;font-size:13px">Numbers show the dependency order inside the app/ of a family: the lane is deployed first, the clients run on top. Publication dates are not set.</text>
+<text x="40" y="1376" style="fill:#52647a;font-size:13px">Status verified on 2026-12-15. Setup episodes follow the plan row for basic-setup and standard-setup (date to define). The prompt-agent drafts were</text>
+<text x="40" y="1394" style="fill:#52647a;font-size:13px">measured on 00a-foundry-core. Template numbers: foundry-samples infrastructure-setup-bicep.</text>
+</svg>

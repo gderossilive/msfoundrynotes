@@ -90,7 +90,7 @@ trained by provisioning or by the local tests.
 
 ## Episode plan
 
-The diagram shows the eleven level 00 technical episodes by lane, in editorial
+The first diagram shows the eleven level 00 technical episodes by lane, in editorial
 order. All are published on LinkedIn as of 2026-12-12. The introduction and the
 unnumbered Special are editorial articles and are not counted in the diagram.
 Lane 00b has no episode in this repository yet, and layer 01 has none published.
@@ -99,6 +99,19 @@ Lane 00b has no episode in this repository yet, and layer 01 has none published.
 
 The diagram is also available as an editable
 [SVG](docs/images/level-00-episodes-map.svg).
+
+### Layer 01 (Agents)
+
+The second diagram maps layer 01 by setup (rows) and network (columns) as of 2026-12-15. This repository contains the
+Basic Setup family: lane `01a-basic-setup`, verified live on 2026-12-15, lane `01c-basic-setup`, and the two
+prompt-agent clients (Prompt Agents and Copilot Harness) that run on the public lane. No layer 01 episode is published
+yet. The Standard Setup rows and the proposed episodes belong to the maintained plan and are not part of this
+repository.
+
+![Layer 01 episode plan as of 2026-12-15. Basic Setup has lanes 01a-basic-setup, verified live on 2026-12-15, and 01c-basic-setup, and no managed-vnet lane. Its app folder holds the Prompt Agents and Copilot Harness clients, which run on the public lane. The Standard Setup and Standard Setup with UAMI rows and the proposed episodes (voice agents, hosted agents, Responses API, publishing, A2A and three provisional proposals) are planned or proposed, not part of this repository. No layer 01 episode is published yet.](docs/images/level-01-episodes-map.png)
+
+The diagram is also available as an editable
+[SVG](docs/images/level-01-episodes-map.svg).
 
 ## Prerequisites
 
@@ -229,7 +242,7 @@ modules/                        Shared Foundry, network, agent, and gateway modu
 scripts/                        Bootstrap, policy, metadata, agent creation, and test helpers
 docs/testing.md                 Static, live, and inference guidance
 docs/agent-creation.md          Prompt agent creation, permissions, and recovery
-docs/images/                    Level 00 episode plan diagram (SVG and PNG)
+docs/images/                    Level 00 and layer 01 episode plan diagrams (SVG and PNG)
 ```
 
 Technical names containing `FoundryLab` are retained to preserve the deployment
