@@ -103,7 +103,7 @@ unit tests, see the
 For the account-level Azure OpenAI endpoint used below, the calling identity
 needs an inference role, for example **Cognitive Services OpenAI User** scoped
 to the Foundry resource. See the official
-[Azure OpenAI role guidance](https://learn.microsoft.com/azure/foundry/openai/how-to/role-based-access-control).
+[Cognitive Services OpenAI User role definition](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/ai-machine-learning#cognitive-services-openai-user).
 An administrator with role-assignment permission must grant access if it is not
 already present. Assign it to the actual caller, not automatically to the project
 identity. Allow time for role propagation.
