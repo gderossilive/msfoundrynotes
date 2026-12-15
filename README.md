@@ -90,10 +90,12 @@ trained by provisioning or by the local tests.
 
 ## Episode plan
 
-The first diagram shows the eleven level 00 technical episodes by lane, in editorial
+### Layer 00 (Models)
+
+This diagram shows the eleven layer 00 technical episodes by lane, in editorial
 order. All are published on LinkedIn as of 2026-12-12. The introduction and the
 unnumbered Special are editorial articles and are not counted in the diagram.
-Lane 00b has no episode in this repository yet, and layer 01 has none published.
+Lane 00b has no episode in this repository yet.
 
 ![Level 00 episode plan as of 2026-12-12. All eleven technical episodes are published on LinkedIn: seven on lane 00a, including Managed Compute, and four on lane 00c. Lane 00b has no episode yet. The introduction and unnumbered Special are published editorial articles outside the diagram.](docs/images/level-00-episodes-map.png)
 
@@ -102,7 +104,7 @@ The diagram is also available as an editable
 
 ### Layer 01 (Agents)
 
-The second diagram maps layer 01 by setup (rows) and network (columns) as of 2026-12-15. This repository contains the
+This diagram maps layer 01 by setup (rows) and network (columns) as of 2026-12-15. This repository contains the
 Basic Setup family: lane `01a-basic-setup`, verified live on 2026-12-15, lane `01c-basic-setup`, and the two
 prompt-agent clients (Prompt Agents and Copilot Harness) that run on the public lane. No layer 01 episode is published
 yet. The Standard Setup rows and the proposed episodes belong to the maintained plan and are not part of this
